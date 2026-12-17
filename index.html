@@ -47,9 +47,11 @@ pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;color:var(--dim)
 <div><label>Valor del auto</label><input id="valor" type="number" value="320000"></div>
 <div><label>Antigüedad del auto (años)</label><input id="auto" type="number" value="0"></div>
 <div><label>Plazo (meses)</label><input id="plazo" type="number" value="48"></div>
-</div>
+<div><label>Nombre del cliente</label><input id="cli" placeholder="Nombre o alias"></div>
 <button id="go">Calcular</button>
-</div>
+</div><button class="alt" id="guardar">Guardar cliente</button>
+<button class="alt" id="wa">Enviar por WhatsApp</button>
+<a href="clientes.html" style="display:block;text-align:center;background:#1d2b3a;border:1px solid var(--bd);color:var(--tx);text-decoration:none;padding:11px;border-radius:9px;font-size:15px;margin-top:8px">Clientes guardados</a>
 
 <div id="out"></div>
 
@@ -126,6 +128,25 @@ function run(){
 
 go.onclick=run;
 cp.onclick=()=>navigator.clipboard.writeText(txt.textContent);
+  function leerP(){return {buro:buro.value,comp:comp.value,ing:+ing.value,antig:+antig.value,edad:+edad.value,nomina:nomina.value,coac:+coac.value,eng:+eng.value,valor:+valor.value,autoA:+auto.value,plazo:+plazo.value}}
+
+guardar.onclick=()=>{
+  const p=leerP(), rs=B.map(b=>calc(p,b)).sort((a,b)=>b.sc-a.sc);
+  const l=JSON.parse(localStorage.getItem('pd_clientes')||'[]');
+  l.unshift({id:Date.now(),nombre:cli.value.trim()||'Sin nombre',estado:'nuevo',fecha:new Date().toISOString(),p,rs:rs.map(r=>({n:r.b.n,sc:r.sc,st:r.st,pago:Math.round(r.pago),f:r.f}))});
+  localStorage.setItem('pd_clientes',JSON.stringify(l));
+  guardar.textContent='Guardado';
+  setTimeout(()=>guardar.textContent='Guardar cliente',1400);
+};
+
+wa.onclick=()=>{
+  const p=leerP(), r=B.map(b=>calc(p,b)).sort((a,b)=>b.sc-a.sc)[0];
+  const t=`${cli.value.trim()||'Perfil'}: ${r.b.n} ${r.sc}/100 ${r.st==='ok'?'verde':r.st==='mid'?'ámbar':'rojo'}. Mensualidad estimada $${Math.round(r.pago).toLocaleString('es-MX')} a ${p.plazo} meses con ${p.eng}% de enganche.`;
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+};
+
+const op=JSON.parse(localStorage.getItem('pd_open')||'null');
+if(op){Object.keys(op).forEach(k=>{const el=document.getElementById(k==='autoA'?'auto':k);if(el)el.value=op[k]});localStorage.removeItem('pd_open');run()}
 pintarTopes();
 const last=JSON.parse(localStorage.getItem('pd_last')||'null');
 if(last){Object.keys(last).forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=last[k]})}
