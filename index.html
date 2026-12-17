@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="es">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f14">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Predictamen</title>
@@ -29,7 +34,10 @@ h3{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;
 .top span{color:var(--dim)}
 pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;color:var(--dim)}
 </style>
-</head>
+</head>  
+< script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
 <body>
 <h1>Predictamen</h1>
 <div class="sub">Semáforo por financiera antes de quemar la consulta de buró. Topes ajustables.</div>
