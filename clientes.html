@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="es">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f14">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clientes</title>
@@ -25,6 +30,9 @@ button{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:12px;f
 .empty{color:var(--dim);font-size:14px;text-align:center;padding:30px 0}
 </style>
 </head>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
 <body>
 <h1>Clientes</h1>
 <div class="sub"><a href="index.html">← Nuevo pre-dictamen</a></div>
