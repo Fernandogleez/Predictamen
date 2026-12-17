@@ -1,5 +1,5 @@
-const C = 'pd-v1';
-const ASSETS = ['./', './index.html', './buro.html', './clientes.html', './manifest.json', './icon-512.png'];
+const C = 'pd-v2';
+const ASSETS = ['./', './index.html', './buro.html', './clientes.html', './manifest.json', './icon-512.png', './pin.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
