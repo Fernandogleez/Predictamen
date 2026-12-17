@@ -33,6 +33,10 @@ button.alt{background:#1d2b3a;color:var(--tx);font-weight:500;margin-top:8px}
 h3{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px}
 .top{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;align-items:center;font-size:12.5px;margin-bottom:6px}
 pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;color:var(--dim)}
+details{margin-top:12px}
+summary{cursor:pointer;color:#93c5fd;font-size:13.5px}
+details p{font-size:13px;margin-top:8px}
+h4{font-size:13px;margin:10px 0 3px;color:#fde68a}
 </style>
 </head>
 <body>
@@ -70,6 +74,34 @@ pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;color:var(--dim)
 <h3>Resumen</h3>
 <div class="card"><pre id="txt">Sin calcular.</pre><button class="alt" id="cp">Copiar resumen</button></div>
 
+<h3>PIN y privacidad</h3>
+<div class="card">
+<p class="meta" id="pinestado"></p>
+<div class="g2">
+<div><label>PIN nuevo (4 dígitos)</label><input id="p1" type="password" inputmode="numeric" maxlength="4"></div>
+<div><label>Repite el PIN</label><input id="p2" type="password" inputmode="numeric" maxlength="4"></div>
+</div>
+<button class="alt" id="setpin">Guardar PIN</button>
+<button class="alt" id="delpin">Quitar PIN</button>
+<p class="meta" id="pinmsg"></p>
+<details>
+<summary>Aviso de privacidad</summary>
+<p><b>Responsable:</b> [TU NOMBRE], domicilio [DOMICILIO], correo [CORREO].</p>
+<h4>Datos que se capturan</h4>
+<p>Nombre o alias del cliente, ingreso mensual, edad, antigüedad laboral, banda de buró, características del auto y del crédito solicitado.</p>
+<h4>Finalidad</h4>
+<p>Elaborar un pre-dictamen interno y estimar la viabilidad de la solicitud ante distintas financieras. No se usa para publicidad ni se comparte con terceros.</p>
+<h4>Dónde se guardan</h4>
+<p>Únicamente en el navegador de este dispositivo. El sitio no tiene servidor ni base de datos y no transmite la información a ningún lado.</p>
+<h4>Derechos</h4>
+<p>Puedes consultar, corregir o eliminar los datos desde esta misma pantalla. Al borrar los datos del sitio se elimina todo, incluido el PIN.</p>
+<h4>Nota</h4>
+<p>No se capturan datos sensibles ni números completos de tarjeta. El buró se registra como banda, no como reporte íntegro.</p>
+</details>
+<button class="alt" id="wipe" style="color:#ffb3ba">Borrar clientes, topes y PIN</button>
+</div>
+
+<script src="pin.js"></script>
 <script>
 const DEF=[{id:'banorte',n:'Banorte',tasa:15.9,maxFin:90,maxPlazoAuto:9,minIng:9000,maxRatio:.35,minAntig:6,maxEdad:70},
 {id:'bbva',n:'BBVA',tasa:14.9,maxFin:90,maxPlazoAuto:8,minIng:10000,maxRatio:.32,minAntig:12,maxEdad:70},
@@ -163,7 +195,22 @@ let dp;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
 $('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true};
 
+function pintarPin(){ $('pinestado').textContent = PDPIN.has() ? 'PIN activo. Se pide al abrir la app.' : 'Sin PIN. Cualquiera que tome el teléfono ve los datos.'; }
+$('setpin').onclick=()=>{
+  const a=$('p1').value.trim(), b=$('p2').value.trim();
+  if(!/^\d{4}$/.test(a)) return $('pinmsg').textContent='El PIN debe ser de 4 dígitos.';
+  if(a!==b) return $('pinmsg').textContent='Los PIN no coinciden.';
+  PDPIN.set(a); $('p1').value=$('p2').value=''; $('pinmsg').textContent='PIN guardado. Se pedirá la próxima vez que abras la app.'; pintarPin();
+};
+$('delpin').onclick=()=>{ PDPIN.clear(); $('pinmsg').textContent='PIN eliminado.'; pintarPin(); };
+$('wipe').onclick=()=>{
+  if(!confirm('¿Borrar todos los clientes, topes y PIN de este teléfono?'))return;
+  ['pd_clientes','pd_last','pd_open','pd_v2','pd_buro'].forEach(k=>localStorage.removeItem(k));
+  PDPIN.clear(); $('pinmsg').textContent='Datos borrados.'; pintarPin();
+};
+
 pintarTopes();
+pintarPin();
 const last=JSON.parse(localStorage.getItem('pd_last')||'null');
 if(last)poner(last);
 const op=JSON.parse(localStorage.getItem('pd_open')||'null');
