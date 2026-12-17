@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reparación de buró</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b23;--bd:#22303d;--tx:#e8eef4;--dim:#8ba0b4;--ok:#2fbf71;--ac:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:14px 14px 50px;max-width:720px;margin:auto}
+a{color:#93c5fd}
+h1{font-size:19px;margin-bottom:2px}
+.sub{color:var(--dim);font-size:12.5px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:12px}
+h2{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px}
+.bar{height:7px;background:#0e151c;border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar>i{display:block;height:100%;width:0;background:var(--ok);transition:.2s}
+.pct{font-size:12px;color:var(--dim);margin-bottom:14px}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #1b262f;font-size:14px}
+.chk:last-child{border:0}
+.chk input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--ok)}
+ol{padding-left:20px;font-size:14px}
+ol li{margin-bottom:9px}
+ol b{color:#fde68a}
+label{display:block;font-size:12px;color:var(--dim);margin:9px 0 4px}
+input,textarea{width:100%;background:#0e151c;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:9px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+button{width:100%;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:12px;font-size:15px;font-weight:600;margin-top:10px}
+button.alt{background:#1d2b3a;color:var(--tx);font-weight:500}
+pre{white-space:pre-wrap;font:12.5px/1.55 ui-monospace,monospace;color:var(--tx);background:#0e151c;border:1px solid var(--bd);border-radius:8px;padding:11px;margin-top:10px}
+.note{font-size:12px;color:var(--dim);margin-top:8px}
+@media print{body{background:#fff;color:#000;padding:0}.noprint{display:none!important}pre{border:0;color:#000;font-size:11px;padding:0}a{color:#000}}
+</style>
+</head>
+<body>
+<h1>Reparación de buró</h1>
+<div class="sub">Ruta con plazos legales y generador de derecho de reclamación. <a href="index.html">← Volver al pre-dictamen</a></div>
+
+<div class="bar"><i id="b"></i></div>
+<div class="pct" id="pct">0 de 0 pasos</div>
+
+<h2>1. Saca tu reporte</h2>
+<div class="card">
+<div class="chk"><input type="checkbox" data-k="r1"><span>Reporte de Crédito Especial gratuito en <a href="https://www.burodecredito.com.mx" target="_blank" rel="noopener">Buró de Crédito</a> (cada 12 meses).</span></div>
+<div class="chk"><input type="checkbox" data-k="r2"><span>Reporte de Crédito Especial gratuito en <a href="https://www.circulodecredito.com.mx" target="_blank" rel="noopener">Círculo de Crédito</a> (cada 12 meses).</span></div>
+<div class="chk"><input type="checkbox" data-k="r3"><span>Guarda el folio de cada consulta: lo vas a necesitar en la reclamación.</span></div>
+</div>
+
+<h2>2. Revisa apartado por apartado</h2>
+<div class="card">
+<div class="chk"><input type="checkbox" data-k="v1"><span>Datos de identidad: nombre, RFC, CURP, domicilio, teléfono.</span></div>
+<div class="chk"><input type="checkbox" data-k="v2"><span>Consultas: quién te consultó y si autorizaste cada una.</span></div>
+<div class="chk"><input type="checkbox" data-k="v3"><span>Créditos: montos, saldos, fechas de apertura y otorgantes.</span></div>
+<div class="chk"><input type="checkbox" data-k="v4"><span>Historial de pagos: atrasos que ya cubriste o que nunca existieron.</span></div>
+<div class="chk"><input type="checkbox" data-k="v5"><span>Claves de observación y MOP de cada cuenta.</span></div>
+</div>
+
+<h2>3. Marca solo errores comprobables</h2>
+<div class="card">
+<div class="chk"><input type="checkbox" data-k="e1"><span>Crédito que no es tuyo (robo de identidad o homonimia).</span></div>
+<div class="chk"><input type="checkbox" data-k="e2"><span>Pago hecho y no reflejado, con comprobante en mano.</span></div>
+<div class="chk"><input type="checkbox" data-k="e3"><span>Saldo inflado o cuenta duplicada.</span></div>
+<div class="chk"><input type="checkbox" data-k="e4"><span>Consulta sin autorización.</span></div>
+<div class="chk"><input type="checkbox" data-k="e5"><span>Quita o convenio ya cumplido que sigue reportado como atraso.</span></div>
+<div class="chk"><input type="checkbox" data-k="e6"><span>Datos personales mal capturados o mezclados con otra persona.</span></div>
+<div class="chk"><input type="checkbox" data-k="e7"><span>MOP congelado en el peor nivel después de regularizar.</span></div>
+<div class="note">Un atraso real no se borra: se corrige la calificación, no se elimina el hecho.</div>
+</div>
+
+<h2>4. Ruta con plazos</h2>
+<div class="card">
+<ol>
+<li><b>Reclamación directa al otorgante.</b> Escrito o portal, con acuse. Tiene <b>30 días hábiles</b> para responder.</li>
+<li><b>Reclamación ante el buró</b> si no responden o responden mal. Tiene <b>20 días hábiles</b>. Mientras tanto el registro debe marcarse como <b>reclamado</b> y no puede usarse solo para negarte crédito.</li>
+<li><b>Condusef</b> si persiste: <b>30 días hábiles</b>. Tel. 55 5340 0999, o en línea.</li>
+<li><b>Derecho de reclamación</b> por escrito y gratis: resolución en <b>30 días hábiles</b> y notificación en <b>20</b>.</li>
+<li>Si el buró no corrige lo que la autoridad ordenó, procede queja ante la <b>CNBV</b>.</li>
+</ol>
+<div class="note">Presenta todo por escrito y guarda acuse, folio y fecha. Lo que no está documentado no existe.</div>
+</div>
+
+<h2>5. Reconstrucción</h2>
+<div class="card">
+<div class="chk"><input type="checkbox" data-k="c1"><span>Crédito pequeño con garantía (empeño formal, auto, electrodoméstico).</span></div>
+<div class="chk"><input type="checkbox" data-k="c2"><span>Tarjeta departamental o de tienda, uso mínimo y pago puntual.</span></div>
+<div class="chk"><input type="checkbox" data-k="c3"><span>Coacreditado con buró limpio en la siguiente operación grande.</span></div>
+<div class="chk"><input type="checkbox" data-k="c4"><span>Enganche alto para compensar el buró.</span></div>
+<div class="chk"><input type="checkbox" data-k="c5"><span>No abrir cinco créditos al mismo tiempo.</span></div>
+<div class="chk"><input type="checkbox" data-k="c6"><span>Revisar el reporte cada 12 meses.</span></div>
+<div class="note">Los despachos de "limpieza de buró" cobran por lo que puedes hacer gratis. Sirven cuando el caso es de robo de identidad con denuncia.</div>
+</div>
+
+<h2>6. Genera el derecho de reclamación</h2>
+<div class="card noprint">
+<label>Nombre completo</label><input id="f_nom">
+<label>RFC</label><input id="f_rfc">
+<label>CURP</label><input id="f_curp">
+<label>Domicilio</label><input id="f_dom">
+<label>Correo</label><input id="f_mail">
+<label>Teléfono</label><input id="f_tel">
+<label>Otorgante o buró reclamado</label><input id="f_ins">
+<label>Número de contrato o folio</label><input id="f_cta">
+<label>Qué reclamás (hechos, fechas, comprobantes)</label><textarea id="f_hechos"></textarea>
+<label>Qué pedís concretamente</label><textarea id="f_pide">Se corrija el registro, se actualice el historial y se emita constancia de la corrección.</textarea>
+<button id="gen">Generar escrito</button>
+<button class="alt" id="cop">Copiar</button>
+<button class="alt" id="imp">Imprimir o guardar PDF</button>
+</div>
+
+<pre id="out">Aún sin generar.</pre>
+
+<script>
+const K='pd_buro';
+let st=JSON.parse(localStorage.getItem(K)||'{}');
+const chks=[...document.querySelectorAll('.chk input')];
+chks.forEach(c=>{c.checked=!!st[c.dataset.k];c.onchange=()=>{st[c.dataset.k]=c.checked;localStorage.setItem(K,JSON.stringify(st));prog()}});
+function prog(){const n=chks.filter(c=>c.checked).length;b.style.width=(n/chks.length*100)+'%';pct.textContent=n+' de '+chks.length+' pasos'}
+prog();
+
+const g=id=>document.getElementById(id).value.trim();
+const hoy=()=>new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+
+gen.onclick=()=>{
+  out.textContent=`${g('f_dom')||'________________'}, a ${hoy()}
+
+${g('f_nom')||'[NOMBRE]'}
+RFC: ${g('f_rfc')||'____'}   CURP: ${g('f_curp')||'____'}
+Correo: ${g('f_mail')||'____'}   Teléfono: ${g('f_tel')||'____'}
+
+A LA UNIDAD ESPECIALIZADA DE ATENCIÓN A USUARIOS
+${g('f_ins')||'[OTORGANTE O SOCIEDAD DE INFORMACIÓN CREDITICIA]'}
+P R E S E N T E
+
+Con fundamento en los artículos 44 y demás relativos de la Ley para la Transparencia y Ordenamiento de los Servicios Financieros, así como en la Ley Reguladora de Sociedades de Información Crediticia, formulo DERECHO DE RECLAMACIÓN contra el registro que se indica.
+
+HECHOS
+
+PRIMERO. Con fecha ______ tuve conocimiento de que en mi historial de crédito aparece el siguiente registro: ${g('f_cta')||'[CONTRATO O FOLIO]'}, a nombre de ${g('f_ins')||'[OTORGANTE]'}.
+
+SEGUNDO. El registro es inexacto por la siguiente razón: ${g('f_hechos')||'[DESCRIBIR HECHOS, FECHAS Y COMPROBANTES]'}.
+
+TERCERO. El registro me afecta porque ______________________________.
+
+PETICIONES
+
+PRIMERO. ${g('f_pide')||'Se corrija el registro y se actualice el historial.'}
+
+SEGUNDO. Que mientras se resuelve, el registro se marque como reclamado.
+
+TERCERO. Que se me notifique la resolución por correo electrónico.
+
+Anexos: identificación oficial, comprobante de domicilio, reporte de crédito y comprobantes de pago.
+
+${g('f_nom')||'[NOMBRE]'}
+Firma: ______________________
+
+Nota: la resolución debe emitirse en 30 días hábiles y notificarse en los 20 siguientes. Presentar con acuse.`;
+  out.scrollIntoView({behavior:'smooth'});
+};
+
+cop.onclick=()=>navigator.clipboard.writeText(out.textContent);
+imp.onclick=()=>window.print();
+</script>
+</body>
+</html>
