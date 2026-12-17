@@ -1,172 +1,134 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pre-dictamen</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Predictamen</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Inter,system-ui,sans-serif;font-size:14px;margin:0;padding:14px 14px 80px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#111)}
-h1{font-size:19px;font-weight:600;margin:0}
-.sub{font-size:12px;color:var(--tg-theme-hint-color,#6b7280);margin:3px 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(128,128,128,.25)}
-.card{background:var(--tg-theme-secondary-bg-color,#f6f6f8);border:1px solid rgba(128,128,128,.2);border-radius:14px;padding:12px;margin-bottom:10px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-label{font-size:11px;color:var(--tg-theme-hint-color,#6b7280);display:block;margin-bottom:3px}
-input,select{width:100%;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#111);border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:9px 10px;font-size:15px;font-family:inherit}
-button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid rgba(128,128,128,.35);padding:10px;background:var(--tg-theme-secondary-bg-color,#f0f0f2);color:var(--tg-theme-text-color,#111)}
-button.pri{background:var(--tg-theme-button-color,#3b82f6);color:var(--tg-theme-button-text-color,#fff);border:none;font-weight:500;width:100%;padding:13px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:3px;text-align:left;border-bottom:1px solid rgba(128,128,128,.2)}
-th{font-size:10px;color:var(--tg-theme-hint-color,#6b7280);font-weight:400}
-td input{padding:5px 4px;font-size:13px}
-.nm{width:72px}
-.muted{color:var(--tg-theme-hint-color,#6b7280)}
-.res{border:1px solid rgba(128,128,128,.2);border-left:4px solid rgba(128,128,128,.4);border-radius:12px;padding:11px;margin-bottom:8px}
-.v{border-left-color:#22c55e}.a{border-left-color:#f59e0b}.r{border-left-color:#ef4444}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid}
-.bar{height:6px;border-radius:99px;background:rgba(128,128,128,.25);overflow:hidden;margin:7px 0 5px}
-.bar i{display:block;height:100%}
-.ord{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(128,128,128,.2);font-size:13px}
-.num{width:20px;height:20px;border-radius:99px;background:rgba(128,128,128,.25);display:flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto}
-.lev{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.2);font-size:13px;align-items:baseline}
-.d{color:#16a34a;font-weight:600;white-space:nowrap}
-details{border-top:1px solid rgba(128,128,128,.25);padding:10px 0}
-summary{cursor:pointer;font-size:13px;color:var(--tg-theme-hint-color,#6b7280)}
-.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px}
-.chk input{width:auto;margin-top:2px}
-h2{font-size:13px;font-weight:600;margin:14px 0 6px}
-</style></head><body>
+:root{--bg:#0b0f14;--card:#141b23;--bd:#22303d;--tx:#e8eef4;--dim:#8ba0b4;--ok:#2fbf71;--mid:#e0a800;--bad:#e04f5f;--ac:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif;padding:14px 14px 40px;max-width:720px;margin:auto}
+h1{font-size:19px;margin-bottom:2px}
+.sub{color:var(--dim);font-size:12.5px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--dim);margin:9px 0 4px}
+input,select{width:100%;background:#0e151c;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:9px;font-size:15px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{width:100%;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:12px;font-size:15px;font-weight:600;margin-top:14px}
+button.alt{background:#1d2b3a;color:var(--tx);font-weight:500;margin-top:8px}
+.res{border-left:4px solid var(--bd)}
+.res.ok{border-color:var(--ok)}.res.mid{border-color:var(--mid)}.res.bad{border-color:var(--bad)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.nm{font-weight:600}.sc{font-size:22px;font-weight:700}
+.ok .sc{color:var(--ok)}.mid .sc{color:var(--mid)}.bad .sc{color:var(--bad)}
+.meta{font-size:12.5px;color:var(--dim);margin-bottom:6px}
+.fl{font-size:12.5px;color:#ffb3ba;margin:3px 0}
+.fix{font-size:12.5px;color:#a7f3d0;margin:3px 0}
+h3{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px}
+.top{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;align-items:center;font-size:12.5px;margin-bottom:6px}
+.top span{color:var(--dim)}
+pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;color:var(--dim)}
+</style>
+</head>
+<body>
+<h1>Predictamen</h1>
+<div class="sub">Semáforo por financiera antes de quemar la consulta de buró. Topes ajustables.</div>
 
-<h1>Pre-dictamen</h1>
-<p class="sub">Perfila, filtra y rutea antes de la consulta de buró</p>
+<div class="card">
+<div class="g2">
+<div><label>Banda de buró</label><select id="buro"><option value="excelente">Excelente</option><option value="bueno">Bueno</option><option value="regular" selected>Regular</option><option value="malo">Malo</option><option value="sin">Sin historial</option></select></div>
+<div><label>Comprobante</label><select id="comp"><option value="nomina">Nómina timbrada</option><option value="estados" selected>Estados de cuenta</option><option value="contab">Contabilidad informal</option><option value="efectivo">Efectivo</option></select></div>
+<div><label>Ingreso mensual</label><input id="ing" type="number" value="18000"></div>
+<div><label>Antigüedad laboral (meses)</label><input id="antig" type="number" value="24"></div>
+<div><label>Edad del cliente</label><input id="edad" type="number" value="35"></div>
+<div><label>Nómina en</label><select id="nomina"><option value="ninguna">Ninguno</option><option value="banorte">Banorte</option><option value="bbva">BBVA</option><option value="santander">Santander</option></select></div>
+<div><label>Coacreditado con buen buró</label><select id="coac"><option value="0">No</option><option value="1">Sí</option></select></div>
+<div><label>Enganche (%)</label><input id="eng" type="number" value="15"></div>
+<div><label>Valor del auto</label><input id="valor" type="number" value="320000"></div>
+<div><label>Antigüedad del auto (años)</label><input id="auto" type="number" value="0"></div>
+<div><label>Plazo (meses)</label><input id="plazo" type="number" value="48"></div>
+</div>
+<button id="go">Calcular</button>
+</div>
 
-<div class="card"><div class="g">
-<div><label>Valor del auto</label><input id="valor" type="number" value="280000" step="5000"></div>
-<div><label>Enganche %</label><input id="eng" type="number" value="15" min="0" max="80"></div>
-<div><label>Plazo meses</label><input id="plazo" type="number" value="48" min="6" max="84"></div>
-<div><label>Ingreso mensual</label><input id="ingreso" type="number" value="16000" step="500"></div>
-<div><label>Buró</label><select id="buro"><option value="exc">Excelente</option><option value="bue">Bueno</option><option value="reg" selected>Regular</option><option value="mal">Malo</option><option value="sin">Sin historial</option></select></div>
-<div><label>Comprobante</label><select id="comp"><option value="nom" selected>Nómina</option><option value="cue">Estados de cuenta</option><option value="inf">Informal</option><option value="efe">Efectivo</option></select></div>
-<div><label>Antigüedad laboral (meses)</label><input id="ant" type="number" value="14" min="0"></div>
-<div><label>Edad</label><input id="edad" type="number" value="34" min="18" max="85"></div>
-<div><label>Edad del auto (años)</label><input id="autoedad" type="number" value="3" min="0" max="25"></div>
-<div><label>Nómina en</label><select id="nomina"><option value="">Ninguna</option><option value="Banco A">Banco A</option><option value="Banco B">Banco B</option><option value="Financiera C">Financiera C</option></select></div>
-<div><label>Coacreditado</label><select id="coac"><option value="0">No</option><option value="1">Sí</option></select></div>
-<div><label>Consultas ya hechas</label><input id="huella" type="number" value="0" min="0" max="9"></div>
-</div></div>
+<div id="out"></div>
 
-<button class="pri" id="go">Dictaminar</button>
-<div id="out" style="margin-top:12px"></div>
+<h3>Topes por financiera</h3>
+<div class="card" id="topes"></div>
 
-<details><summary>Política por financiera</summary>
-<div class="card" style="margin-top:8px"><table><thead><tr><th>Parámetro</th><th>F1</th><th>F2</th><th>F3</th></tr></thead><tbody id="pol"></tbody></table>
-<div class="muted" style="font-size:11px;margin-top:6px">Topes conservadores. Ajústalos con lo que confirme la mesa.</div></div>
-</details>
-<details><summary>Reparación de buró</summary><div id="burobox" style="margin-top:6px"></div></details>
+<h3>Resumen</h3>
+<div class="card"><pre id="txt">Sin calcular.</pre><button class="alt" id="cp">Copiar resumen</button></div>
 
 <script>
-var tg=window.Telegram&&window.Telegram.WebApp;
-if(tg){tg.ready();tg.expand();}
-var $=function(s){return document.querySelector(s)};
-var W={buro_exc:25,buro_bue:12,buro_reg:0,buro_mal:-22,buro_sin:-12,comp_nom:15,comp_cue:7,comp_inf:2,comp_efe:-8,ant_24:12,ant_12:6,ant_6:0,ant_0:-14,edad_mid:8,edad_alt:3,edad_jov:-3,edad_may:-8,nomina:18,coacred:20,eng_30:14,eng_20:8,eng_10:2,eng_0:-6,auto_n:8,auto_1:4,auto_4:0,auto_7:-6,plazo_s:6,plazo_m:0,plazo_l:-6,plazo_xl:-10,pago_b:10,pago_m:4,pago_a:-4,pago_x:-12};
-var PARR=[['maxFin','Tope fin. %'],['maxPlazoAuto','Años máx. auto'],['ingresoMin','Ingreso mín.'],['pagoIng','Pago máx. %'],['antMin','Antig. mín.'],['edadMin','Edad mín.'],['edadMax','Edad máx.'],['tasa','Tasa %']];
-var POL=[{n:'Banco A',maxFin:80,maxPlazoAuto:8,ingresoMin:12000,pagoIng:30,antMin:12,edadMin:21,edadMax:65,tasa:14.5},{n:'Banco B',maxFin:85,maxPlazoAuto:7,ingresoMin:10000,pagoIng:32,antMin:6,edadMin:21,edadMax:70,tasa:15.9},{n:'Financiera C',maxFin:80,maxPlazoAuto:12,ingresoMin:7000,pagoIng:40,antMin:3,edadMin:18,edadMax:75,tasa:22}];
-try{var sp=localStorage.getItem('pd_pol');if(sp)POL=JSON.parse(sp)}catch(e){}
+const DEF=[{id:'banorte',n:'Banorte',tasa:15.9,maxFin:90,maxPlazoAuto:9,minIng:9000,maxRatio:.35,minAntig:6,maxEdad:70},
+{id:'bbva',n:'BBVA',tasa:14.9,maxFin:90,maxPlazoAuto:8,minIng:10000,maxRatio:.32,minAntig:12,maxEdad:70},
+{id:'santander',n:'Santander',tasa:16.4,maxFin:85,maxPlazoAuto:8,minIng:9500,maxRatio:.33,minAntig:12,maxEdad:68}];
+const K='pd_v2';
+let B=JSON.parse(localStorage.getItem(K)||'null')||DEF;
 
-function polRender(){
-var t=$('#pol');t.innerHTML='';
-var h=document.createElement('tr');
-h.innerHTML='<td class="muted" style="font-size:11px">Nombre</td>'+POL.map(function(f,i){return '<td><input class="nm" data-i="'+i+'" data-k="n" value="'+f.n+'"></td>'}).join('');
-t.appendChild(h);
-PARR.forEach(function(pr){
-var r=document.createElement('tr');
-r.innerHTML='<td class="muted" style="font-size:11px">'+pr[1]+'</td>'+POL.map(function(f,i){return '<td><input type="number" data-i="'+i+'" data-k="'+pr[0]+'" value="'+f[pr[0]]+'" style="width:56px"></td>'}).join('');
-t.appendChild(r);
-});
-t.querySelectorAll('input').forEach(function(x){x.addEventListener('input',function(){
-var i=+x.dataset.i,k=x.dataset.k;
-POL[i][k]=k==='n'?x.value:(+x.value||0);
-if(k==='n')$('#nomina').options[i+1].text=x.value;
-localStorage.setItem('pd_pol',JSON.stringify(POL));
-if($('#out').innerHTML)run();
-})});
+function pintarTopes(){
+  document.getElementById('topes').innerHTML=B.map((b,i)=>`<div class="top"><b>${b.n}</b><input type="number" data-i="${i}" data-k="maxFin" value="${b.maxFin}" title="Financiamiento máx %"><input type="number" data-i="${i}" data-k="maxPlazoAuto" value="${b.maxPlazoAuto}" title="Plazo máx vs antigüedad"></div>`).join('')+`<div style="font-size:11.5px;color:var(--dim);margin-top:6px">Izquierda: % máximo de financiamiento. Derecha: años tope del auto al terminar el crédito. Confírmalos con la mesa de control.</div>`;
+  document.querySelectorAll('#topes input').forEach(el=>el.onchange=()=>{B[el.dataset.i][el.dataset.k]=+el.value;localStorage.setItem(K,JSON.stringify(B))});
 }
 
-var BC=['Regularizar vencidos y mantenerse al corriente','Bajar utilización de tarjetas bajo 30%','Reclamar datos mal capturados con el derecho de reclamación, gratuito','Evitar consultas nuevas durante la reparación','Reenviar a 30 o 90 días con el perfil limpio'];
-$('#burobox').innerHTML=BC.map(function(c,i){return '<div class="chk"><input type="checkbox" id="b'+i+'"><label for="b'+i+'" style="margin:0;font-size:13px;color:var(--tg-theme-text-color,#111)">'+c+'</label></div>'}).join('');
+function calc(p,b){
+  let s=50,f=[],hard=false;
+  const bu={excelente:30,bueno:18,regular:2,malo:-22,sin:-8};
+  const co={nomina:12,estados:6,contab:3,efectivo:-8};
+  s+=bu[p.buro]??0; s+=co[p.comp]??0;
+  s+=p.antig>=24?10:p.antig>=12?6:p.antig>=6?0:-10;
+  s+=(p.edad>=25&&p.edad<=60)?5:(p.edad>=21)?0:(p.edad<=70)?-4:-12;
+  s+=p.nomina===b.id?18:(p.nomina!=='ninguna'?4:0);
+  s+=p.coac?15:0;
+  s+=p.eng>=40?18:p.eng>=25?10:p.eng>=15?3:p.eng>=10?-2:-8;
+  s+=p.autoA<=1?6:p.autoA<=4?2:p.autoA<=7?-3:p.autoA<=10?-8:-14;
+  s+=p.plazo<=36?5:p.plazo<=48?2:p.plazo<=60?0:-3;
+  const monto=p.valor*(1-p.eng/100), i=b.tasa/100/12;
+  const pago=i>0?monto*i/(1-Math.pow(1+i,-p.plazo)):monto/p.plazo;
+  const ratio=pago/(p.ing||1);
+  s+=ratio<=.25?8:ratio<=.35?0:ratio<=.45?-10:-20;
 
-function perfil(){return{valor:+$('#valor').value||0,eng:+$('#eng').value||0,plazo:+$('#plazo').value||12,ingreso:+$('#ingreso').value||1,buro:$('#buro').value,comp:$('#comp').value,ant:+$('#ant').value||0,edad:+$('#edad').value||30,autoEdad:+$('#autoedad').value||0,nomina:$('#nomina').value,coac:+$('#coac').value,huella:+$('#huella').value||0,monto:null}}
+  if(p.eng<100-b.maxFin){f.push(`Financiamiento arriba del tope (${b.maxFin}% máx, vas en ${100-p.eng}%)`);hard=true}
+  if(p.autoA+p.plazo/12>b.maxPlazoAuto){f.push(`El auto termina el crédito con ${(p.autoA+p.plazo/12).toFixed(1)} años (tope ${b.maxPlazoAuto})`);hard=true}
+  if(p.edad>p.plazo/12+b.maxEdad){f.push(`Edad más plazo excede ${b.maxEdad} años`);hard=true}
+  if(p.edad<21){f.push('Menor de 21 años');hard=true}
+  if(p.ing<b.minIng){f.push(`Ingreso bajo el mínimo ($${b.minIng.toLocaleString('es-MX')})`);hard=true}
+  if(p.antig<b.minAntig){f.push(`Antigüedad laboral bajo el mínimo (${b.minAntig} meses)`);hard=true}
+  if(ratio>b.maxRatio){f.push(`Pago contra ingreso en ${(ratio*100).toFixed(0)}% (tope ${(b.maxRatio*100).toFixed(0)}%)`);hard=true}
+  if((p.buro==='malo'||p.buro==='sin')&&!p.coac){f.push('Buró débil sin coacreditado')}
 
-function calc(f,p){
-var monto=p.monto!=null?p.monto:p.valor*(1-p.eng/100);
-var finPct=monto/p.valor*100;
-var i=f.tasa/1200;
-var pago=monto*i/(1-Math.pow(1+i,-p.plazo));
-var pi=pago/p.ingreso*100;
-var bl=[];
-if(finPct>f.maxFin+.01)bl.push('Financia '+finPct.toFixed(0)+'%, tope '+f.maxFin+'%');
-if(p.autoEdad+p.plazo/12>f.maxPlazoAuto+.01)bl.push('Auto con '+(p.autoEdad+p.plazo/12).toFixed(1)+' años al cierre, tope '+f.maxPlazoAuto);
-if(p.ingreso<f.ingresoMin)bl.push('Ingreso bajo el mínimo de $'+f.ingresoMin.toLocaleString('es-MX'));
-if(pi>f.pagoIng)bl.push('Pago '+pi.toFixed(0)+'% del ingreso, tope '+f.pagoIng+'%');
-if(p.ant<f.antMin)bl.push('Antigüedad '+p.ant+' meses, mínimo '+f.antMin);
-if(p.edad<f.edadMin||p.edad>f.edadMax)bl.push('Edad fuera del rango '+f.edadMin+'-'+f.edadMax);
-if(p.edad+p.plazo/12>f.edadMax+5)bl.push('Plazo rebasa la edad tope');
-var s=50+W['buro_'+p.buro]+W['comp_'+p.comp];
-s+=p.ant>=24?W.ant_24:p.ant>=12?W.ant_12:p.ant>=6?W.ant_6:W.ant_0;
-s+=(p.edad>=25&&p.edad<=45)?W.edad_mid:(p.edad>=46&&p.edad<=58)?W.edad_alt:(p.edad<=24)?W.edad_jov:W.edad_may;
-if(p.nomina===f.n)s+=W.nomina;
-if(p.coac)s+=W.coacred;
-s+=p.eng>=30?W.eng_30:p.eng>=20?W.eng_20:p.eng>=10?W.eng_10:W.eng_0;
-s+=p.autoEdad===0?W.auto_n:p.autoEdad<=3?W.auto_1:p.autoEdad<=6?W.auto_4:W.auto_7;
-s+=p.plazo<=36?W.plazo_s:p.plazo<=48?W.plazo_m:p.plazo<=60?W.plazo_l:W.plazo_xl;
-s+=pi<=20?W.pago_b:pi<=30?W.pago_m:pi<=40?W.pago_a:W.pago_x;
-s=Math.max(5,Math.min(99,Math.round(s)));
-return{s:s,pago:pago,finPct:finPct,pi:pi,bl:bl,est:bl.length?'r':s>=68?'v':s>=45?'a':'r'};
+  const sc=Math.max(0,Math.min(100,Math.round(s)));
+  const st=hard||sc<55?'bad':sc<75?'mid':'ok';
+  return {b,sc,st,f,pago,ratio,monto};
 }
 
-var LEV=[['Agregar coacreditado con buen historial',function(p){p.coac=1}],['Mover la nómina a la institución',function(p){p.nomina='*'}],['Subir el enganche 10 puntos',function(p){p.eng=Math.min(60,p.eng+10)}],['Bajar el monto 15%',function(p){p.monto=p.valor*(1-p.eng/100)*0.85}],['Acortar el plazo a 36 meses',function(p){p.plazo=Math.min(p.plazo,36)}],['Cambiar a auto 2 años más nuevo',function(p){p.autoEdad=Math.max(0,p.autoEdad-2)}],['Rutear a financiera no bancaria',function(p){p.forzar=2}]];
-
-function best(p){return POL.map(function(f){return{f:f,c:calc(f,p)}}).sort(function(a,b){return b.c.s-a.c.s})}
+function fixes(p,b){
+  const base=calc(p,b).sc, out=[];
+  const tryIt=(name,mod)=>{const q={...p,...mod};const d=calc(q,b).sc-base;if(d>0)out.push({name,d})};
+  if(p.eng<50)tryIt('Subir enganche a '+Math.min(50,p.eng+10)+'%',{eng:Math.min(50,p.eng+10)});
+  if(!p.coac)tryIt('Meter coacreditado con buen buró',{coac:1});
+  if(p.plazo>12)tryIt('Bajar plazo a '+Math.max(12,p.plazo-12)+' meses',{plazo:Math.max(12,p.plazo-12)});
+  tryIt('Bajar valor del auto 15%',{valor:Math.round(p.valor*.85)});
+  if(p.autoA>0)tryIt('Cambiar a auto más nuevo',{autoA:Math.max(0,p.autoA-3)});
+  return out.sort((a,b)=>b.d-a.d).slice(0,3);
+}
 
 function run(){
-var p=perfil(),base=best(p),cur=base[0].c.s,h='';
-if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');
-if(p.huella>1)h+='<div class="res a"><div style="font-size:12px">'+p.huella+' consultas ya hechas. No dispares a las tres el mismo día.</div></div>';
-POL.forEach(function(f){
-var c=calc(f,p);
-var col=c.est==='v'?'#22c55e':c.est==='a'?'#f59e0b':'#ef4444';
-var lb=c.est==='v'?'Verde':c.est==='a'?'Ámbar':'Rojo';
-h+='<div class="res '+c.est+'"><div class="row"><div style="font-weight:500">'+f.n+'</div><div class="pill" style="color:'+col+';border-color:'+col+'">'+lb+' · '+c.s+'</div></div>';
-h+='<div class="bar"><i style="width:'+c.s+'%;background:'+col+'"></i></div>';
-h+='<div class="muted" style="font-size:11px">Pago $'+Math.round(c.pago).toLocaleString('es-MX')+'/mes · '+c.finPct.toFixed(0)+'% del valor · pago '+c.pi.toFixed(0)+'% del ingreso</div>';
-h+=c.bl.length?'<ul style="margin:6px 0 0;padding-left:16px;font-size:12px"><li>'+c.bl.join('</li><li>')+'</li></ul>':'<div style="font-size:12px;color:#22c55e;margin-top:5px">Sin bloqueos</div>';
-h+='</div>';
-});
-var via=base.filter(function(x){return x.c.est!=='r'});
-h+='<h2>Orden de envío</h2>';
-if(!via.length)h+='<div class="muted" style="font-size:13px">Ninguna pasa. Reconfigura antes de consultar.</div>';
-else h+=via.map(function(x,i){return '<div class="ord"><span class="num">'+(i+1)+'</span><span style="flex:1">'+x.f.n+'</span><span class="muted" style="font-size:11px">'+x.c.s+'</span></div>'}).join('')+'<div class="muted" style="font-size:11px;margin-top:6px">Una, espera, y solo entonces la siguiente.</div>';
-h+='<h2>Qué palanca sube el dictamen</h2>';
-var rows=[];
-LEV.forEach(function(L){
-var q=perfil();L[1](q);
-var r;
-if(q.forzar!=null){var cc=calc(POL[q.forzar],q);r={s:cc.s,est:cc.est}}
-else{var bb=best(q)[0];r={s:bb.c.s,est:bb.c.est}}
-if(r.s-cur>0)rows.push({t:L[0],d:r.s-cur,est:r.est});
-});
-rows.sort(function(a,b){return b.d-a.d});
-h+=rows.length?rows.map(function(r){return '<div class="lev"><span>'+r.t+(r.est==='r'?' <span class="muted" style="font-size:11px">(aún rojo)</span>':'')+'</span><span class="d">+'+r.d+'</span></div>'}).join(''):'<div class="muted" style="font-size:13px">Ninguna palanca mueve el dictamen.</div>';
-h+='<div class="muted" style="font-size:11px;margin-top:10px">Base '+cur+' pts en '+base[0].f.n+'</div>';
-$('#out').innerHTML=h;
-$('#out').scrollIntoView({behavior:'smooth',block:'start'});
+  const p={buro:buro.value,comp:comp.value,ing:+ing.value,antig:+antig.value,edad:+edad.value,nomina:nomina.value,coac:+coac.value,eng:+eng.value,valor:+valor.value,autoA:+auto.value,plazo:+plazo.value};
+  const rs=B.map(b=>calc(p,b)).sort((a,b)=>b.sc-a.sc);
+  out.innerHTML=rs.map(r=>`<div class="card res ${r.st}"><div class="hd"><span class="nm">${r.b.n}</span><span class="sc">${r.sc}</span></div>
+  <div class="meta">Mensualidad estimada $${Math.round(r.pago).toLocaleString('es-MX')} · ${(r.ratio*100).toFixed(0)}% del ingreso · monto $${Math.round(r.monto).toLocaleString('es-MX')}</div>
+  ${r.f.map(x=>`<div class="fl">· ${x}</div>`).join('')}
+  ${fixes(p,r.b).map(f=>`<div class="fix">↑ ${f.name} (+${f.d})</div>`).join('')}</div>`).join('');
+  txt.textContent=[`Perfil: buró ${p.buro}, comprobante ${p.comp}, ingreso $${p.ing}, antigüedad ${p.antig} meses, edad ${p.edad}, enganche ${p.eng}%, valor $${p.valor}, plazo ${p.plazo}`,'',...rs.map(r=>`${r.b.n}: ${r.sc}/100 ${r.st==='ok'?'VERDE':r.st==='mid'?'ÁMBAR':'ROJO'}${r.f.length?' — '+r.f.join('; '):''}`),'','Orden sugerido: mandar de a uno, empezando por el de mayor puntaje.'].join('\n');
+  localStorage.setItem('pd_last',JSON.stringify(p));
 }
 
-polRender();
-document.querySelectorAll('body input,body select').forEach(function(e){
-if(e.closest('#pol'))return;
-e.addEventListener('change',function(){if($('#out').innerHTML)run()});
-});
-$('#go').addEventListener('click',run);
-if(tg&&tg.MainButton){tg.MainButton.setText('Dictaminar');tg.MainButton.onClick(run);tg.MainButton.show()}
-</script></body></html>
+go.onclick=run;
+cp.onclick=()=>navigator.clipboard.writeText(txt.textContent);
+pintarTopes();
+const last=JSON.parse(localStorage.getItem('pd_last')||'null');
+if(last){Object.keys(last).forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=last[k]})}
+</script>
+</body>
+</html>
