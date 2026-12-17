@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Predictamen</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0f14">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Predictamen</title>
 <style>
 :root{--bg:#0b0f14;--card:#141b23;--bd:#22303d;--tx:#e8eef4;--dim:#8ba0b4;--ok:#2fbf71;--mid:#e0a800;--bad:#e04f5f;--ac:#3b82f6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,6 +21,7 @@ input,select{width:100%;background:#0e151c;border:1px solid var(--bd);color:var(
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 button{width:100%;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:12px;font-size:15px;font-weight:600;margin-top:14px}
 button.alt{background:#1d2b3a;color:var(--tx);font-weight:500;margin-top:8px}
+.lnk{display:block;text-align:center;background:#1d2b3a;border:1px solid var(--bd);color:var(--tx);text-decoration:none;padding:11px;border-radius:9px;font-size:14px}
 .res{border-left:4px solid var(--bd)}
 .res.ok{border-color:var(--ok)}.res.mid{border-color:var(--mid)}.res.bad{border-color:var(--bad)}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
@@ -31,17 +32,14 @@ button.alt{background:#1d2b3a;color:var(--tx);font-weight:500;margin-top:8px}
 .fix{font-size:12.5px;color:#a7f3d0;margin:3px 0}
 h3{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 8px}
 .top{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;align-items:center;font-size:12.5px;margin-bottom:6px}
-.top span{color:var(--dim)}
 pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,monospace;color:var(--dim)}
 </style>
-</head>  
-< script>
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-</script>
+</head>
 <body>
 <h1>Predictamen</h1>
 <div class="sub">Semáforo por financiera antes de quemar la consulta de buró. Topes ajustables.</div>
-<a href="buro.html" style="display:block;text-align:center;background:#1d2b3a;border:1px solid var(--bd);color:var(--tx);text-decoration:none;padding:11px;border-radius:9px;font-size:14px;margin-bottom:14px">Reparación de buró y derecho de reclamación</a>
+<a class="lnk" href="buro.html" style="margin-bottom:14px">Reparación de buró y derecho de reclamación</a>
+
 <div class="card">
 <div class="g2">
 <div><label>Banda de buró</label><select id="buro"><option value="excelente">Excelente</option><option value="bueno">Bueno</option><option value="regular" selected>Regular</option><option value="malo">Malo</option><option value="sin">Sin historial</option></select></div>
@@ -56,12 +54,13 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 <div><label>Antigüedad del auto (años)</label><input id="auto" type="number" value="0"></div>
 <div><label>Plazo (meses)</label><input id="plazo" type="number" value="48"></div>
 <div><label>Nombre del cliente</label><input id="cli" placeholder="Nombre o alias"></div>
+</div>
 <button id="go">Calcular</button>
-<button class="alt" id="inst" hidden>Instalar en el teléfono</button> 
-  
-</div><button class="alt" id="guardar">Guardar cliente</button>
+<button class="alt" id="guardar">Guardar cliente</button>
 <button class="alt" id="wa">Enviar por WhatsApp</button>
-<a href="clientes.html" style="display:block;text-align:center;background:#1d2b3a;border:1px solid var(--bd);color:var(--tx);text-decoration:none;padding:11px;border-radius:9px;font-size:15px;margin-top:8px">Clientes guardados</a>
+<button class="alt" id="inst" hidden>Instalar en el teléfono</button>
+<a class="lnk" href="clientes.html" style="margin-top:8px">Clientes guardados</a>
+</div>
 
 <div id="out"></div>
 
@@ -77,21 +76,11 @@ const DEF=[{id:'banorte',n:'Banorte',tasa:15.9,maxFin:90,maxPlazoAuto:9,minIng:9
 {id:'santander',n:'Santander',tasa:16.4,maxFin:85,maxPlazoAuto:8,minIng:9500,maxRatio:.33,minAntig:12,maxEdad:68}];
 const K='pd_v2';
 let B=JSON.parse(localStorage.getItem(K)||'null')||DEF;
-go.onclick=run;
-cp.onclick=()=>navigator.clipboard.writeText(txt.textContent);
+const $=id=>document.getElementById(id);
+const mx=n=>Math.round(n).toLocaleString('es-MX');
 
-...leerP, guardar, wa...
-
-const op=JSON.parse(localStorage.getItem('pd_open')||'null');
-if(op){Object.keys(op).forEach(k=>{const el=document.getElementById(k==='autoA'?'auto':k);if(el)el.value=op[k]});localStorage.removeItem('pd_open');run()}
-
-let dp;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; inst.hidden = false; });
-inst.onclick = async () => { if (!dp) return; dp.prompt(); await dp.userChoice; dp = null; inst.hidden = true; };
-
-pintarTopes();
 function pintarTopes(){
-  document.getElementById('topes').innerHTML=B.map((b,i)=>`<div class="top"><b>${b.n}</b><input type="number" data-i="${i}" data-k="maxFin" value="${b.maxFin}" title="Financiamiento máx %"><input type="number" data-i="${i}" data-k="maxPlazoAuto" value="${b.maxPlazoAuto}" title="Plazo máx vs antigüedad"></div>`).join('')+`<div style="font-size:11.5px;color:var(--dim);margin-top:6px">Izquierda: % máximo de financiamiento. Derecha: años tope del auto al terminar el crédito. Confírmalos con la mesa de control.</div>`;
+  $('topes').innerHTML=B.map((b,i)=>`<div class="top"><b>${b.n}</b><input type="number" data-i="${i}" data-k="maxFin" value="${b.maxFin}"><input type="number" data-i="${i}" data-k="maxPlazoAuto" value="${b.maxPlazoAuto}"></div>`).join('')+`<div style="font-size:11.5px;color:var(--dim);margin-top:6px">Izquierda: % máximo de financiamiento. Derecha: años tope del auto al terminar el crédito. Confírmalos con la mesa de control.</div>`;
   document.querySelectorAll('#topes input').forEach(el=>el.onchange=()=>{B[el.dataset.i][el.dataset.k]=+el.value;localStorage.setItem(K,JSON.stringify(B))});
 }
 
@@ -101,7 +90,7 @@ function calc(p,b){
   const co={nomina:12,estados:6,contab:3,efectivo:-8};
   s+=bu[p.buro]??0; s+=co[p.comp]??0;
   s+=p.antig>=24?10:p.antig>=12?6:p.antig>=6?0:-10;
-  s+=(p.edad>=25&&p.edad<=60)?5:(p.edad>=21)?0:(p.edad<=70)?-4:-12;
+  s+=p.edad>70?-12:p.edad>60?-4:p.edad>=25?5:0;
   s+=p.nomina===b.id?18:(p.nomina!=='ninguna'?4:0);
   s+=p.coac?15:0;
   s+=p.eng>=40?18:p.eng>=25?10:p.eng>=15?3:p.eng>=10?-2:-8;
@@ -114,9 +103,9 @@ function calc(p,b){
 
   if(p.eng<100-b.maxFin){f.push(`Financiamiento arriba del tope (${b.maxFin}% máx, vas en ${100-p.eng}%)`);hard=true}
   if(p.autoA+p.plazo/12>b.maxPlazoAuto){f.push(`El auto termina el crédito con ${(p.autoA+p.plazo/12).toFixed(1)} años (tope ${b.maxPlazoAuto})`);hard=true}
-  if(p.edad>p.plazo/12+b.maxEdad){f.push(`Edad más plazo excede ${b.maxEdad} años`);hard=true}
+  if(p.edad+p.plazo/12>b.maxEdad){f.push(`Edad más plazo llega a ${(p.edad+p.plazo/12).toFixed(0)} años (tope ${b.maxEdad})`);hard=true}
   if(p.edad<21){f.push('Menor de 21 años');hard=true}
-  if(p.ing<b.minIng){f.push(`Ingreso bajo el mínimo ($${b.minIng.toLocaleString('es-MX')})`);hard=true}
+  if(p.ing<b.minIng){f.push(`Ingreso bajo el mínimo ($${mx(b.minIng)})`);hard=true}
   if(p.antig<b.minAntig){f.push(`Antigüedad laboral bajo el mínimo (${b.minAntig} meses)`);hard=true}
   if(ratio>b.maxRatio){f.push(`Pago contra ingreso en ${(ratio*100).toFixed(0)}% (tope ${(b.maxRatio*100).toFixed(0)}%)`);hard=true}
   if((p.buro==='malo'||p.buro==='sin')&&!p.coac){f.push('Buró débil sin coacreditado')}
@@ -127,51 +116,60 @@ function calc(p,b){
 }
 
 function fixes(p,b){
-  const base=calc(p,b).sc, out=[];
-  const tryIt=(name,mod)=>{const q={...p,...mod};const d=calc(q,b).sc-base;if(d>0)out.push({name,d})};
+  const base=calc(p,b).sc, res=[];
+  const tryIt=(name,mod)=>{const d=calc({...p,...mod},b).sc-base;if(d>0)res.push({name,d})};
   if(p.eng<50)tryIt('Subir enganche a '+Math.min(50,p.eng+10)+'%',{eng:Math.min(50,p.eng+10)});
   if(!p.coac)tryIt('Meter coacreditado con buen buró',{coac:1});
   if(p.plazo>12)tryIt('Bajar plazo a '+Math.max(12,p.plazo-12)+' meses',{plazo:Math.max(12,p.plazo-12)});
   tryIt('Bajar valor del auto 15%',{valor:Math.round(p.valor*.85)});
   if(p.autoA>0)tryIt('Cambiar a auto más nuevo',{autoA:Math.max(0,p.autoA-3)});
-  return out.sort((a,b)=>b.d-a.d).slice(0,3);
+  return res.sort((x,y)=>y.d-x.d).slice(0,3);
 }
 
+function leerP(){return {buro:$('buro').value,comp:$('comp').value,ing:+$('ing').value,antig:+$('antig').value,edad:+$('edad').value,nomina:$('nomina').value,coac:+$('coac').value,eng:+$('eng').value,valor:+$('valor').value,autoA:+$('auto').value,plazo:+$('plazo').value}}
+function rank(p){return B.map(b=>calc(p,b)).sort((x,y)=>y.sc-x.sc)}
+function poner(o){Object.keys(o).forEach(k=>{const el=$(k==='autoA'?'auto':k);if(el)el.value=o[k]})}
+const color=st=>st==='ok'?'VERDE':st==='mid'?'ÁMBAR':'ROJO';
+
 function run(){
-  const p={buro:buro.value,comp:comp.value,ing:+ing.value,antig:+antig.value,edad:+edad.value,nomina:nomina.value,coac:+coac.value,eng:+eng.value,valor:+valor.value,autoA:+auto.value,plazo:+plazo.value};
-  const rs=B.map(b=>calc(p,b)).sort((a,b)=>b.sc-a.sc);
-  out.innerHTML=rs.map(r=>`<div class="card res ${r.st}"><div class="hd"><span class="nm">${r.b.n}</span><span class="sc">${r.sc}</span></div>
-  <div class="meta">Mensualidad estimada $${Math.round(r.pago).toLocaleString('es-MX')} · ${(r.ratio*100).toFixed(0)}% del ingreso · monto $${Math.round(r.monto).toLocaleString('es-MX')}</div>
+  const p=leerP(), rs=rank(p);
+  $('out').innerHTML=rs.map(r=>`<div class="card res ${r.st}"><div class="hd"><span class="nm">${r.b.n}</span><span class="sc">${r.sc}</span></div>
+  <div class="meta">Mensualidad estimada $${mx(r.pago)} · ${(r.ratio*100).toFixed(0)}% del ingreso · monto $${mx(r.monto)}</div>
   ${r.f.map(x=>`<div class="fl">· ${x}</div>`).join('')}
-  ${fixes(p,r.b).map(f=>`<div class="fix">↑ ${f.name} (+${f.d})</div>`).join('')}</div>`).join('');
-  txt.textContent=[`Perfil: buró ${p.buro}, comprobante ${p.comp}, ingreso $${p.ing}, antigüedad ${p.antig} meses, edad ${p.edad}, enganche ${p.eng}%, valor $${p.valor}, plazo ${p.plazo}`,'',...rs.map(r=>`${r.b.n}: ${r.sc}/100 ${r.st==='ok'?'VERDE':r.st==='mid'?'ÁMBAR':'ROJO'}${r.f.length?' — '+r.f.join('; '):''}`),'','Orden sugerido: mandar de a uno, empezando por el de mayor puntaje.'].join('\n');
+  ${fixes(p,r.b).map(x=>`<div class="fix">↑ ${x.name} (+${x.d})</div>`).join('')}</div>`).join('');
+  $('txt').textContent=[`Perfil: buró ${p.buro}, comprobante ${p.comp}, ingreso $${mx(p.ing)}, antigüedad ${p.antig} meses, edad ${p.edad}, enganche ${p.eng}%, valor $${mx(p.valor)}, plazo ${p.plazo}`,'',...rs.map(r=>`${r.b.n}: ${r.sc}/100 ${color(r.st)}${r.f.length?' — '+r.f.join('; '):''}`),'','Orden sugerido: mandar de a uno, empezando por el de mayor puntaje.'].join('\n');
   localStorage.setItem('pd_last',JSON.stringify(p));
 }
 
-go.onclick=run;
-cp.onclick=()=>navigator.clipboard.writeText(txt.textContent);
-  function leerP(){return {buro:buro.value,comp:comp.value,ing:+ing.value,antig:+antig.value,edad:+edad.value,nomina:nomina.value,coac:+coac.value,eng:+eng.value,valor:+valor.value,autoA:+auto.value,plazo:+plazo.value}}
+$('go').onclick=run;
+$('cp').onclick=()=>navigator.clipboard.writeText($('txt').textContent);
 
-guardar.onclick=()=>{
-  const p=leerP(), rs=B.map(b=>calc(p,b)).sort((a,b)=>b.sc-a.sc);
+$('guardar').onclick=()=>{
+  const p=leerP(), rs=rank(p);
   const l=JSON.parse(localStorage.getItem('pd_clientes')||'[]');
-  l.unshift({id:Date.now(),nombre:cli.value.trim()||'Sin nombre',estado:'nuevo',fecha:new Date().toISOString(),p,rs:rs.map(r=>({n:r.b.n,sc:r.sc,st:r.st,pago:Math.round(r.pago),f:r.f}))});
+  l.unshift({id:Date.now(),nombre:$('cli').value.trim()||'Sin nombre',estado:'nuevo',fecha:new Date().toISOString(),p,rs:rs.map(r=>({n:r.b.n,sc:r.sc,st:r.st,pago:Math.round(r.pago),f:r.f}))});
   localStorage.setItem('pd_clientes',JSON.stringify(l));
-  guardar.textContent='Guardado';
-  setTimeout(()=>guardar.textContent='Guardar cliente',1400);
+  $('guardar').textContent='Guardado';
+  setTimeout(()=>$('guardar').textContent='Guardar cliente',1400);
 };
 
-wa.onclick=()=>{
-  const p=leerP(), r=B.map(b=>calc(p,b)).sort((a,b)=>b.sc-a.sc)[0];
-  const t=`${cli.value.trim()||'Perfil'}: ${r.b.n} ${r.sc}/100 ${r.st==='ok'?'verde':r.st==='mid'?'ámbar':'rojo'}. Mensualidad estimada $${Math.round(r.pago).toLocaleString('es-MX')} a ${p.plazo} meses con ${p.eng}% de enganche.`;
+$('wa').onclick=()=>{
+  const p=leerP(), r=rank(p)[0];
+  const t=`${$('cli').value.trim()||'Perfil'}: ${r.b.n} ${r.sc}/100 ${color(r.st).toLowerCase()}. Mensualidad estimada $${mx(r.pago)} a ${p.plazo} meses con ${p.eng}% de enganche.`;
   window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 };
 
-const op=JSON.parse(localStorage.getItem('pd_open')||'null');
-if(op){Object.keys(op).forEach(k=>{const el=document.getElementById(k==='autoA'?'auto':k);if(el)el.value=op[k]});localStorage.removeItem('pd_open');run()}
+let dp;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true};
+
 pintarTopes();
 const last=JSON.parse(localStorage.getItem('pd_last')||'null');
-if(last){Object.keys(last).forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=last[k]})}
+if(last)poner(last);
+const op=JSON.parse(localStorage.getItem('pd_open')||'null');
+if(op){poner(op);localStorage.removeItem('pd_open');run()}
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
