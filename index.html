@@ -57,6 +57,8 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 <div><label>Plazo (meses)</label><input id="plazo" type="number" value="48"></div>
 <div><label>Nombre del cliente</label><input id="cli" placeholder="Nombre o alias"></div>
 <button id="go">Calcular</button>
+<button class="alt" id="inst" hidden>Instalar en el teléfono</button> 
+  
 </div><button class="alt" id="guardar">Guardar cliente</button>
 <button class="alt" id="wa">Enviar por WhatsApp</button>
 <a href="clientes.html" style="display:block;text-align:center;background:#1d2b3a;border:1px solid var(--bd);color:var(--tx);text-decoration:none;padding:11px;border-radius:9px;font-size:15px;margin-top:8px">Clientes guardados</a>
@@ -75,7 +77,19 @@ const DEF=[{id:'banorte',n:'Banorte',tasa:15.9,maxFin:90,maxPlazoAuto:9,minIng:9
 {id:'santander',n:'Santander',tasa:16.4,maxFin:85,maxPlazoAuto:8,minIng:9500,maxRatio:.33,minAntig:12,maxEdad:68}];
 const K='pd_v2';
 let B=JSON.parse(localStorage.getItem(K)||'null')||DEF;
+go.onclick=run;
+cp.onclick=()=>navigator.clipboard.writeText(txt.textContent);
 
+...leerP, guardar, wa...
+
+const op=JSON.parse(localStorage.getItem('pd_open')||'null');
+if(op){Object.keys(op).forEach(k=>{const el=document.getElementById(k==='autoA'?'auto':k);if(el)el.value=op[k]});localStorage.removeItem('pd_open');run()}
+
+let dp;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; inst.hidden = false; });
+inst.onclick = async () => { if (!dp) return; dp.prompt(); await dp.userChoice; dp = null; inst.hidden = true; };
+
+pintarTopes();
 function pintarTopes(){
   document.getElementById('topes').innerHTML=B.map((b,i)=>`<div class="top"><b>${b.n}</b><input type="number" data-i="${i}" data-k="maxFin" value="${b.maxFin}" title="Financiamiento máx %"><input type="number" data-i="${i}" data-k="maxPlazoAuto" value="${b.maxPlazoAuto}" title="Plazo máx vs antigüedad"></div>`).join('')+`<div style="font-size:11.5px;color:var(--dim);margin-top:6px">Izquierda: % máximo de financiamiento. Derecha: años tope del auto al terminar el crédito. Confírmalos con la mesa de control.</div>`;
   document.querySelectorAll('#topes input').forEach(el=>el.onchange=()=>{B[el.dataset.i][el.dataset.k]=+el.value;localStorage.setItem(K,JSON.stringify(B))});
